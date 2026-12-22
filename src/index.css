@@ -80,87 +80,9 @@
   animation: slip-in 750ms cubic-bezier(0.2, 0.7, 0.2, 1) 400ms both;
 }
 
-/* Film grain over the dark ink bands: a tiny inline SVG noise tile, so it costs no request. */
-.grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Dark bands: a soft marigold light that follows the pointer (set by useSpotlight). Hidden on touch. */
-.spotlight {
-  --spot-x: 70%;
-  --spot-y: 30%;
-}
-.spotlight::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(520px circle at var(--spot-x) var(--spot-y), rgba(242, 169, 0, 0.13), transparent 60%);
-  transition: background-position 0.2s;
-}
-@media (hover: none) {
-  .spotlight::before {
-    display: none;
-  }
-}
-
-/* Footer wordmark: faint by default; a marigold light follows the pointer across the letters (useSpotlight
-   sets --spot-x/--spot-y on .mark-spot). The light starts off-screen, so touch screens see the base fade. */
-.mark-spot {
-  --spot-x: -999px;
-  --spot-y: -999px;
-}
-.footer-mark {
-  color: transparent;
-  background-image:
-    radial-gradient(340px circle at var(--spot-x) var(--spot-y), #f2a900 0%, rgba(242, 169, 0, 0.45) 35%, transparent 70%),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 85%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
-
-/* Promise card seal: the ring of text turns slowly (stopped by the reduced-motion rule below). */
-@keyframes seal-turn {
-  to {
-    transform: rotate(1turn);
-  }
-}
-.seal-spin {
-  animation: seal-turn 24s linear infinite;
-}
-
-/* "Ask M2P Nexus" prompt: a slowly turning brand-colour orb and a blinking caret. */
-@keyframes orb-turn {
-  to {
-    transform: rotate(1turn);
-  }
-}
+/* M2P Nexus speaker mark in chat-style illustrations and the booking thank-you: a marigold dot on ink. */
 .ask-orb {
-  background: conic-gradient(from 0deg, #f2a900, #3fa866, #6b8cff, #f2a900);
-  box-shadow: 0 0 24px rgba(242, 169, 0, 0.45);
-  animation: orb-turn 6s linear infinite;
-  mask: radial-gradient(circle at 50% 50%, #000 58%, transparent 60%);
-}
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
-.ask-caret {
-  animation: caret-blink 1s steps(1) infinite;
-}
-
-/* Light heroes: a faint dot matrix that fades out towards the edges. */
-.dot-grid {
-  background-image: radial-gradient(rgba(23, 37, 84, 0.12) 1px, transparent 1px);
-  background-size: 22px 22px;
-  mask-image: radial-gradient(ellipse 70% 60% at 70% 40%, #000 30%, transparent 75%);
+  background: radial-gradient(circle, #f2a900 0 30%, #172554 32%);
 }
 
 /* Respect the OS "reduce motion" setting (WCAG 2.3.3). framer-motion is handled by <MotionConfig>. */
@@ -174,21 +96,3 @@
     transition-duration: 0.01ms !important;
   }
 }
-
-
-/* Custom subtle scrollbar for cards */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
-  border-radius: 9999px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #94a3b8;
-}
-
-

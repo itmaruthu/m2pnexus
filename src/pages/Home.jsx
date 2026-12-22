@@ -32,7 +32,7 @@ const serviceGroups = [
     ],
   },
   {
-    title: 'Work smarter',
+    title: 'Save time with AI',
     items: [
       { name: 'AI solutions', desc: 'Chatbots, document reading and workflow automation where they save real time.' },
       { name: 'Digital transformation', desc: 'Move paper and spreadsheet processes online, step by step.' },
@@ -228,7 +228,7 @@ export default function Home() {
             </Link>
             <Link
               to="/portfolio"
-              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink p-6 text-white transition-transform duration-200 hover:-translate-y-1 sm:p-9 grain"
+              className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink p-6 text-white transition-transform duration-200 hover:-translate-y-1 sm:p-9"
             >
               <div className="relative z-10 space-y-3">
                 <p className="font-display text-4xl font-bold sm:text-5xl text-marigold tabular-nums">{allProjects.length}</p>

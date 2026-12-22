@@ -96,7 +96,7 @@ export default function About() {
       <section className="border-b border-rule bg-[#F4F6FA]">
         <div className={`${sectionPad} space-y-12`}>
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 className={`${h2Class} lg:col-span-5`}>From today to where we&rsquo;re going</h2>
+            <h2 className={`${h2Class} lg:col-span-5`}>Where we&rsquo;re going</h2>
             <p className="text-lg leading-relaxed text-body lg:col-span-7">
               Alongside our consulting and implementation work, we are growing from a services company into a technology
               company, building industry-specific products for the businesses we already serve.
@@ -107,18 +107,18 @@ export default function About() {
             <div className="flex flex-col gap-4 rounded-3xl bg-white p-6 ring-1 ring-rule sm:p-8 lg:col-span-5">
               <p className="font-heading text-sm font-semibold text-leaf">Our mission, today</p>
               <p className="font-heading text-2xl font-semibold leading-snug text-ink">
-                Empower businesses through technology, AI, digital innovation and skilled talent, so they can grow efficiently
-                and sustainably.
+                Give growing businesses the software, AI, marketing and people they need, from one team, so they spend less
+                time on paperwork and more on customers.
               </p>
             </div>
-            <div className="relative flex flex-col gap-4 overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8 lg:col-span-7 grain">
+            <div className="relative flex flex-col gap-4 overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8 lg:col-span-7">
               <p className="relative z-10 flex items-center gap-2 font-heading text-sm font-semibold text-marigold">
                 <Flag aria-hidden="true" className="h-4 w-4" />
                 Our vision, where we&rsquo;re heading
               </p>
               <p className="relative z-10 font-heading text-2xl font-semibold leading-snug">
-                Become a trusted digital transformation partner for businesses across India, especially startups and MSMEs,
-                through long-term relationships rather than one-time projects.
+                Be the partner small and growing businesses across India call first, and keep working with for years, not
+                for one project.
               </p>
             </div>
           </div>
@@ -139,8 +139,8 @@ export default function About() {
       </section>
 
       <ClosingCta
-        title="We don’t just build software. We build business success."
-        text="M2P Nexus exists to help businesses move from traditional operations to intelligent, technology-driven growth. Tell us where you are today."
+        title="Tell us where your business is today."
+        text="We’ll listen, then suggest one practical first step. The first consultation is free."
         questions={[
           'We are a small business. How would you work with us?',
           'Can you stay with us as we grow, not just for one project?',

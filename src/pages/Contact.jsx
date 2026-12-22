@@ -27,7 +27,6 @@ export default function Contact() {
       />
 
       <section className="relative overflow-hidden border-b border-rule bg-white">
-        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 md:pt-10 md:pb-20 space-y-8">
           <Breadcrumb page="Contact" />
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">

@@ -13,7 +13,7 @@ const TABS = [
   },
   {
     id: 'smarter',
-    title: 'Work smarter',
+    title: 'Save time with AI',
     line: 'AI, automation and honest technology advice.',
     scene: SmarterScene,
     describe: 'Example: orders that arrive as WhatsApp messages, in Tamil and English, are sorted into an order book automatically.',
@@ -73,7 +73,6 @@ export default function ServiceSwitchboard() {
 
   return (
     <section className="relative bg-white border-b border-rule overflow-hidden">
-      <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 md:pt-10 md:pb-20 space-y-8">
         <Breadcrumb page="Services" />
 

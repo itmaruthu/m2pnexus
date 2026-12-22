@@ -10,7 +10,7 @@ export default function MobileContactBar() {
   if (isConnectPage) return null;
 
   return (
-    <div data-track="mobile-bar" className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-brand-border bg-white/95 backdrop-blur px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div data-track="mobile-bar" className="md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-brand-border bg-white px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
         <a
           href={links.call}

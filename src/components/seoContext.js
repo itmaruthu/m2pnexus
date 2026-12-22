@@ -2,7 +2,7 @@ import { createContext } from 'react';
 
 const SITE_NAME = 'M2P Nexus';
 const DEFAULT_DESCRIPTION =
-  'Bridging the gap between traditional businesses and modern technology through AI-powered solutions, workforce excellence, and digital transformation.';
+  'Software, websites, AI, hiring and digital marketing for growing businesses, from one team in Madurai. Talk to us in Tamil or English.';
 
 /**
  * During pre-rendering (src/entry-server.jsx) this context holds a collector, so each page's

@@ -106,7 +106,6 @@ export default function TeamChart() {
       </div>
 
       <div aria-hidden="true" className="relative overflow-hidden rounded-3xl bg-white ring-1 ring-rule">
-        <div className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
 
         {/* Ring layout (sm and up) */}
         <div className="relative hidden aspect-[16/11] sm:block lg:aspect-[2/1]">
@@ -169,7 +168,7 @@ function Core({ s, className = '' }) {
     <div className={`flex w-44 flex-col items-center gap-2 text-center ${className}`}>
       <span
         className={`flex h-16 w-16 items-center justify-center rounded-full transition-colors duration-300 ${
-          withUs ? 'ask-orb shadow-[0_0_40px_6px_rgba(242,169,0,0.35)]' : s.id === 'today' ? 'bg-slate-200' : 'bg-ink'
+          withUs ? 'ask-orb' : s.id === 'today' ? 'bg-slate-200' : 'bg-ink'
         }`}
       >
         {!withUs && <span className={`h-5 w-5 rounded-full ${s.id === 'today' ? 'bg-slate-400' : 'bg-white'}`} />}

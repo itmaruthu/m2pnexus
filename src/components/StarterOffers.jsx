@@ -82,7 +82,7 @@ export default function StarterOffers({ lang = 'en', title, intro, headingId = '
           })}
           {/* Sixth tile: a custom request, which also completes the 3-column grid */}
           <li className="flex w-[85%] shrink-0 snap-start sm:w-auto">
-            <div className="relative flex w-full flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink p-6 text-white grain">
+            <div className="relative flex w-full flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink p-6 text-white">
               <div className="relative z-10 space-y-3">
                 <span aria-hidden="true" className="ask-orb block h-10 w-10 rounded-full" />
                 <h3 className={`text-xl leading-snug ${ta ? 'font-sans font-bold' : 'font-display font-bold'}`}>{t.mixTitle}</h3>

@@ -30,7 +30,7 @@ const groups = [
   },
   {
     id: 'smarter',
-    title: 'Work smarter',
+    title: 'Save time with AI',
     intro: 'Take repetitive work off your team and make better decisions with the data you already have.',
     services: [
       {

@@ -29,7 +29,7 @@ function Panel({ ind, play, enter }) {
         {play && (
           <motion.span
             aria-hidden="true"
-            className="pointer-events-none absolute left-0 z-20 h-[3px] w-1/2 bg-marigold shadow-[0_0_18px_4px_rgba(242,169,0,0.55)]"
+            className="pointer-events-none absolute left-0 z-20 h-[3px] w-1/2 bg-marigold"
             initial={{ top: '12%', opacity: 0 }}
             animate={{ top: ['12%', '100%'], opacity: [0, 1, 1, 0] }}
             transition={{ duration: 2.8, ease: 'easeInOut', times: [0, 0.1, 0.9, 1] }}

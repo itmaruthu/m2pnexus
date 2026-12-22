@@ -7,7 +7,6 @@ import m2pMark from '../assets/m2p_nexus_mark_reversed.webp';
 import { links, site } from '../config/site';
 import { LinkedinIcon } from './icons';
 import { useIsConnectPage } from './useIsConnectPage';
-import useSpotlight from './useSpotlight';
 import Tooltip from './Tooltip';
 
 const base = import.meta.env.BASE_URL;
@@ -23,7 +22,7 @@ const company = [
 // Plain <a> for #fragments: React Router's <Link> does not scroll to them on its own.
 const services = [
   { href: `${base}services/#run`, label: 'Run your business' },
-  { href: `${base}services/#smarter`, label: 'Work smarter' },
+  { href: `${base}services/#smarter`, label: 'Save time with AI' },
   { href: `${base}services/#grow`, label: 'Grow' },
   { href: `${base}services/`, label: 'All services' },
 ];
@@ -54,22 +53,20 @@ function MaduraiTime() {
 }
 
 /**
- * Site footer: a deep ink band with film grain, the contact actions as icon buttons (no printed phone
- * numbers), link columns, the live time in Madurai, and a giant "M2P Nexus" wordmark that a marigold light
+ * Site footer: a deep ink band with the contact actions as icon buttons (no printed phone
+ * numbers), link columns, the live time in Madurai,
  * reveals under the pointer (a soft static gradient on touch screens). Hidden on the Connect card page.
  */
 export default function Footer() {
   const isConnectPage = useIsConnectPage();
   const reduce = useReducedMotion();
-  const glow = useSpotlight();
-  const mark = useSpotlight();
 
   if (isConnectPage) return null;
 
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 
   return (
-    <footer ref={glow} data-track="footer" className="relative overflow-hidden bg-[#0A1230] text-slate-300 grain spotlight pb-24 md:pb-0">
+    <footer data-track="footer" className="relative bg-[#0A1230] text-slate-300 pb-24 md:pb-0">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#F2A900_30%,#3FA866_70%,transparent)]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20">
@@ -170,7 +167,7 @@ export default function Footer() {
                 Tamil Nadu 625221, India
               </address>
               <p className="mt-4 flex items-center gap-2 text-sm text-slate-300">
-                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#3FA866] shadow-[0_0_10px_2px_rgba(63,168,102,0.6)]" />
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#3FA866]" />
                 <MaduraiTime />
               </p>
             </div>
@@ -194,13 +191,6 @@ export default function Footer() {
             </span>
           </button>
         </div>
-      </div>
-
-      {/* Signature wordmark: revealed by a marigold light under the pointer. Decorative. */}
-      <div ref={mark} aria-hidden="true" className="mark-spot relative z-10 select-none overflow-hidden">
-        <p className="footer-mark -mb-[0.18em] whitespace-nowrap text-center font-display text-[min(14vw,15rem)] font-bold leading-[0.9] tracking-[-0.04em]">
-          M2P Nexus
-        </p>
       </div>
     </footer>
   );

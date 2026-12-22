@@ -133,7 +133,6 @@ export default function Book({ lang = 'en' }) {
       />
 
       <section className="relative overflow-hidden border-b border-rule bg-[#F4F6FA]">
-        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 md:pt-10 md:pb-24 space-y-10">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
             <Link

@@ -174,7 +174,7 @@ export default function Header() {
         <div className="fixed inset-0 z-[60] lg:hidden flex">
           {/* Overlay */}
           <div
-            className="fixed inset-0 bg-brand-primary/50 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-brand-primary/60 transition-opacity"
             onClick={closeMenu}
             aria-hidden="true"
           />
