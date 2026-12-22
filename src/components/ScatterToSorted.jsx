@@ -1,10 +1,11 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 
 /**
  * Home scroll scene: twelve handwritten paper slips (the way many businesses run today) fly into a grid as
  * you scroll and flip over into the digital screens that replace them. The section is tall and its stage is
- * sticky, so scroll position drives the animation. With reduced motion it renders the finished grid.
+ * sticky, so scroll position drives the animation. With reduced motion, and on phones (where the tall scroll
+ * stage was a long stretch of near-empty screen), it renders the finished grid.
  */
 
 // [paper word (Tamil), digital module, figure shown on the screen]. Illustrative figures.
@@ -49,7 +50,8 @@ function Slip({ index, progress, reduce }) {
   const z = useTransform(progress, [start, land], [s.z, 0]);
   const rotateY = useTransform(progress, [land, land + 0.12], [180, 0]);
 
-  const style = reduce ? undefined : { x, y, rotate, z, rotateY };
+  // Static values (not undefined) when still, so nothing is left over from a scroll position.
+  const style = reduce ? { x: 0, y: 0, rotate: 0, z: 0, rotateY: 0 } : { x, y, rotate, z, rotateY };
   return (
     <motion.div className="relative aspect-[3/4] [transform-style:preserve-3d]" style={style}>
       {/* Digital face (front) */}
@@ -73,7 +75,17 @@ function Slip({ index, progress, reduce }) {
 
 export default function ScatterToSorted() {
   const ref = useRef(null);
-  const reduce = useReducedMotion();
+  const reduceMotion = useReducedMotion();
+  // Phones get the finished picture; chosen after hydration so the pre-rendered HTML matches the first render.
+  const [compact, setCompact] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const pick = () => setCompact(mq.matches);
+    pick();
+    mq.addEventListener('change', pick);
+    return () => mq.removeEventListener('change', pick);
+  }, []);
+  const reduce = reduceMotion || compact;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   // Function transforms, not [input]->[output] ranges: framer-motion hands range-based opacity to the browser's
   // native scroll timeline, which mis-maps this sticky section (the text faded back and forth).
@@ -99,7 +111,7 @@ export default function ScatterToSorted() {
                 Bills in one book, orders on WhatsApp, attendance on a sheet, customer dues in someone&rsquo;s head.
               </p>
             </motion.div>
-            <motion.div style={reduce ? undefined : { opacity: afterOpacity }} className="absolute inset-0 space-y-4">
+            <motion.div style={{ opacity: reduce ? 1 : afterOpacity }} className="absolute inset-0 space-y-4">
               <h2 id="sorted-heading" className="font-display font-bold text-3xl sm:text-5xl leading-[1.05] tracking-[-0.02em]">
                 With M2P Nexus: one connected system.
               </h2>
@@ -110,7 +122,7 @@ export default function ScatterToSorted() {
           </div>
 
           <div aria-hidden="true" className="lg:col-span-7 [perspective:1400px]">
-            <div className="grid grid-cols-4 gap-2 sm:gap-4">
+            <div className={`grid ${reduce ? 'grid-cols-3 sm:grid-cols-4' : 'grid-cols-4'} gap-2 sm:gap-4`}>
               {SLIPS.map((_, i) => (
                 <Slip key={i} index={i} progress={scrollYProgress} reduce={reduce} />
               ))}

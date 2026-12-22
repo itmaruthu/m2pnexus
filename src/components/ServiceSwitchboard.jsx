@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Breadcrumb from './Breadcrumb';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { CustomersScene, RunScene, SmarterScene, TeamScene } from './ServiceScenes';
 
@@ -75,19 +75,7 @@ export default function ServiceSwitchboard() {
     <section className="relative bg-white border-b border-rule overflow-hidden">
       <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 md:pt-10 md:pb-20 space-y-8">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-sm text-body">
-            <li>
-              <Link to="/" className="underline decoration-rule underline-offset-4 hover:decoration-ink">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-semibold text-ink">
-              Services
-            </li>
-          </ol>
-        </nav>
+        <Breadcrumb page="Services" />
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5 space-y-7">

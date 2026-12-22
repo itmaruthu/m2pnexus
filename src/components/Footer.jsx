@@ -69,7 +69,7 @@ export default function Footer() {
   const toTop = () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
 
   return (
-    <footer ref={glow} className="relative overflow-hidden bg-[#0A1230] text-slate-300 grain spotlight pb-24 md:pb-0">
+    <footer ref={glow} data-track="footer" className="relative overflow-hidden bg-[#0A1230] text-slate-300 grain spotlight pb-24 md:pb-0">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#F2A900_30%,#3FA866_70%,transparent)]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 md:pt-20">

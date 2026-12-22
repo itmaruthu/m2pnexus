@@ -109,13 +109,13 @@ export default function Services() {
           <li className="font-heading font-semibold text-body">Full details:</li>
           {groups.map((g) => (
             <li key={g.id}>
-              <a href={`#${g.id}`} className={textLink}>
+              <a href={`#${g.id}`} className={`${textLink} inline-flex min-h-11 items-center`}>
                 {g.title}
               </a>
             </li>
           ))}
           <li className="sm:ml-auto">
-            <a href={`${import.meta.env.BASE_URL}#start-small`} className={textLink}>
+            <a href={`${import.meta.env.BASE_URL}#start-small`} className={`${textLink} inline-flex min-h-11 items-center`}>
               New to us? See the starter packs
             </a>
           </li>

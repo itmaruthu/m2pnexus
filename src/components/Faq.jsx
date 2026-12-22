@@ -15,7 +15,7 @@ export default function Faq({ lang = 'en', headingId = 'faq-title' }) {
   const wa = ta ? waLink('வணக்கம், M2P Nexus பற்றி ஒரு கேள்வி:') : links.whatsapp;
 
   return (
-    <section aria-labelledby={headingId} className="border-b border-rule bg-[#F4F6FA]">
+    <section data-track="faq" aria-labelledby={headingId} className="border-b border-rule bg-[#F4F6FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid gap-10 lg:grid-cols-12">
         <div className="space-y-6 lg:col-span-4">
           <h2

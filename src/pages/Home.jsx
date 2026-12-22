@@ -14,6 +14,7 @@ import Promises from '../components/Promises';
 import Faq from '../components/Faq';
 import { CallIcon } from '../components/CallIcon';
 import BookButton from '../components/consultation/BookButton';
+import TrustLine from '../components/TrustLine';
 import { h2Class, outlineButton, sectionPad, textLink, whatsappButton } from '../components/styles';
 
 // Content follows the M2P Nexus brand guide: problem first, plain language, one partner instead of five
@@ -52,7 +53,7 @@ const serviceGroups = [
 
 const steps = [
   { title: 'We listen', desc: 'We learn how your business runs today, in your language, before suggesting anything.' },
-  { title: 'We plan', desc: 'You get a clear scope, timeline and quotation before work starts.' },
+  { title: 'We plan', desc: 'You get a clear written scope and quotation before work starts.' },
   { title: 'We build and train', desc: 'We build in small steps and train your team until they are comfortable.' },
   { title: 'We stay', desc: 'After launch we support, improve and grow the system with your business.' },
 ];
@@ -71,7 +72,7 @@ export default function Home() {
       />
 
       {/* Hero: the customer's problem in words, beside the paper bill it describes. */}
-      <section className="bg-white border-b border-rule overflow-hidden">
+      <section data-track="hero" className="bg-white border-b border-rule overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 md:pt-16 md:pb-24 grid gap-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-7 space-y-7">
             <h1 className="font-display font-bold text-ink text-[2.1rem] sm:text-5xl lg:text-[3.6rem] leading-[1.04] tracking-[-0.025em]">
@@ -93,7 +94,9 @@ export default function Home() {
               </a>
               <BookButton className={outlineButton} />
             </div>
-            <p className="flex items-center gap-3 text-body">
+            <TrustLine />
+            {/* Phones have the Call button in the bottom bar, so this row is for wider screens */}
+            <p className="hidden items-center gap-3 text-body sm:flex">
               Or call us
               <CallIcon />
             </p>

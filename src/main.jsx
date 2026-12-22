@@ -10,6 +10,7 @@ import '@fontsource/hind-madurai/700.css'
 import '@fontsource-variable/archivo/wght.css'
 import './index.css'
 import App from './App.jsx'
+import { trackContactClicks } from './analytics'
 
 const app = (
   <StrictMode>
@@ -19,6 +20,9 @@ const app = (
     </BrowserRouter>
   </StrictMode>
 )
+
+// Measure every WhatsApp, call, email and booking click (see src/analytics.js).
+trackContactClicks()
 
 const root = document.getElementById('root')
 // Production pages are pre-rendered (scripts/prerender.mjs), so attach to that HTML; dev starts empty.

@@ -58,7 +58,7 @@ export default function Contact() {
       </section>
 
       {/* We write the first message */}
-      <section id="start" aria-labelledby="start-title" className="scroll-mt-24 border-b border-rule bg-[#F4F6FA]">
+      <section id="start" data-track="composer" aria-labelledby="start-title" className="scroll-mt-24 border-b border-rule bg-[#F4F6FA]">
         <div className={`${sectionPad} space-y-10`}>
           <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
             <div className="space-y-3 lg:col-span-7">
@@ -76,7 +76,7 @@ export default function Contact() {
       </section>
 
       {/* Every way to reach us */}
-      <section aria-labelledby="reach-title" className="border-b border-rule bg-white">
+      <section data-track="contact-cards" aria-labelledby="reach-title" className="border-b border-rule bg-white">
         <div className={`${sectionPad} space-y-10`}>
           <h2 id="reach-title" className={h2Class}>
             Every way to reach us

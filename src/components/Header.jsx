@@ -90,6 +90,7 @@ export default function Header() {
 
   return (
     <header
+      data-track="header"
       className={`sticky top-0 z-40 w-full bg-white transition-all duration-300 ${
         isScrolled ? 'border-b border-rule py-1' : 'py-2'
       }`}

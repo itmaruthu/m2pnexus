@@ -60,7 +60,7 @@ export default function ClosingCta({
   const typing = !reduce && auto && typed < question.length;
 
   return (
-    <section ref={spotlight} className="relative overflow-hidden bg-ink text-white grain spotlight">
+    <section ref={spotlight} data-track="closing" className="relative overflow-hidden bg-ink text-white grain spotlight">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid gap-12 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6 space-y-5">
           <h2 className={`${lang === 'ta' ? 'font-sans font-bold leading-snug' : 'font-display font-bold leading-[1.05] tracking-[-0.02em]'} text-4xl sm:text-5xl`}>{title}</h2>

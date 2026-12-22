@@ -16,7 +16,7 @@ export const SeoContext = createContext(null);
  */
 export function seoTags({ title, description, noindex, lang = 'en', alternates = [] }) {
   return {
-    title: `${title} | ${SITE_NAME} - From Root to Success`,
+    title: `${title} | ${SITE_NAME}`,
     ogTitle: `${title} | ${SITE_NAME}`,
     description: description || DEFAULT_DESCRIPTION,
     noindex: Boolean(noindex),
