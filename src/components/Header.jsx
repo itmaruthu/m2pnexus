@@ -90,6 +90,7 @@ export default function Header() {
 
   return (
     <header
+      data-track="header"
       className={`sticky top-0 z-40 w-full bg-white transition-all duration-300 ${
         isScrolled ? 'border-b border-rule py-1' : 'py-2'
       }`}
@@ -173,7 +174,7 @@ export default function Header() {
         <div className="fixed inset-0 z-[60] lg:hidden flex">
           {/* Overlay */}
           <div
-            className="fixed inset-0 bg-brand-primary/50 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-brand-primary/60 transition-opacity"
             onClick={closeMenu}
             aria-hidden="true"
           />

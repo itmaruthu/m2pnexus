@@ -64,8 +64,7 @@ export default function BrandFilm({ title, text, headingId = 'brand-film-heading
   };
 
   return (
-    <section aria-labelledby={headingId} className="relative overflow-hidden bg-ink text-white grain">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_60%,rgba(242,169,0,0.16),transparent_70%)]" />
+    <section aria-labelledby={headingId} className="relative overflow-hidden bg-ink text-white">
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-10">
         <div className="max-w-3xl space-y-4">
           <h2 id={headingId} className="font-display font-bold text-3xl sm:text-5xl leading-[1.05] tracking-[-0.02em]">
@@ -75,7 +74,7 @@ export default function BrandFilm({ title, text, headingId = 'brand-film-heading
         </div>
 
         <figure className="space-y-4">
-          <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-white/15 shadow-[0_50px_120px_-40px_rgba(242,169,0,0.45)] bg-[#0E173A]">
+          <div className="relative overflow-hidden rounded-[1.75rem] ring-1 ring-white/15 bg-[#0E173A]">
             <video
               key={variant}
               ref={ref}

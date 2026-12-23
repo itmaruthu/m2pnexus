@@ -19,7 +19,7 @@ export default function JapanToMadurai() {
   const t = (d, delay = 0) => (reduce ? { duration: 0 } : { duration: d, delay, ease: [0.2, 0.7, 0.2, 1] });
 
   return (
-    <section ref={ref} aria-labelledby="japan-title" className="relative overflow-hidden border-b border-rule bg-ink text-white grain">
+    <section ref={ref} aria-labelledby="japan-title" className="relative overflow-hidden border-b border-rule bg-ink text-white">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-12">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-7">

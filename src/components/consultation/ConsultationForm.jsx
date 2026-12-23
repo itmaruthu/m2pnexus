@@ -2,6 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { consultEndpoint, contactOptions, formText, industryOptions, needOptions, optionLabelsTa } from '../../config/consultation';
 import { openWhatsApp } from '../../config/site';
+import { track } from '../../analytics';
 import { WhatsAppIcon } from '../icons';
 
 /**
@@ -100,9 +101,13 @@ export default function ConsultationForm({ onDone, lang = 'en', preset, done, ca
       setTouched({ name: true, phone: true, email: true, needs: true, consent: true });
       const firstBad = ['name', 'phone', 'email', 'needs', 'consent'].find((k) => errs[k]);
       document.getElementById(id(firstBad))?.focus();
+      track('consultation_invalid', { fields: Object.keys(errs).join(','), lang });
       return;
     }
+    // Funnel details only, never personal details (no name, phone or email).
+    const meta = { needs: form.needs.join(', ') || 'none', contact: form.contact, lang, prefilled: Boolean(preset) };
     if (!consultEndpoint) {
+      track('consultation_whatsapp_fallback', meta);
       toWhatsApp();
       setStatus('whatsapp');
       return;
@@ -117,8 +122,10 @@ export default function ConsultationForm({ onDone, lang = 'en', preset, done, ca
       const json = await res.json().catch(() => ({}));
       if (!res.ok || json.ok === false) throw new Error(json.error || res.statusText);
       setStatus('sent');
+      track('consultation_submitted', meta);
     } catch {
       setStatus('error');
+      track('consultation_error', meta);
     }
   };
 

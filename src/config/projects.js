@@ -137,7 +137,7 @@ export const projects = [
     id: 'talent-transformation',
     group: 'people',
     sector: 'Industrial components',
-    title: 'Talent acquisition and HR transformation',
+    title: 'Hiring and HR processes',
     problem: 'Hard to attract qualified people, inconsistent HR processes and a workplace that needed to keep good staff.',
     built: 'Talent acquisition with an HR audit, process improvements, engagement initiatives and ongoing HR advice.',
     was: 'Hard to hire',

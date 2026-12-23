@@ -59,13 +59,8 @@ export default function ProjectBlueprint({ core, coreThen, modules, mode = 'now'
         onPointerMove={onMove}
         onPointerLeave={onLeave}
         style={{ rotateX: rx, rotateY: ry }}
-        className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0E173A] ring-1 ring-white/10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:24px_24px] shadow-[0_40px_90px_-40px_rgba(242,169,0,0.35)]"
+        className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0E173A] ring-1 ring-white/10 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:24px_24px]"
       >
-        <motion.div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_50%_at_50%_50%,rgba(242,169,0,0.14),transparent_70%)]"
-          animate={{ opacity: now ? 1 : 0 }}
-          transition={quick || { duration: 0.5 }}
-        />
         <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full" fill="none">
           <motion.ellipse
             cx={CX}
@@ -140,10 +135,7 @@ export default function ProjectBlueprint({ core, coreThen, modules, mode = 'now'
         <span className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1">
           <motion.span
             className="h-4 w-4 rounded-full"
-            animate={{
-              backgroundColor: now ? '#F2A900' : '#64748B',
-              boxShadow: now ? '0 0 24px 6px rgba(242,169,0,0.55)' : '0 0 0 0 rgba(0,0,0,0)',
-            }}
+            animate={{ backgroundColor: now ? '#F2A900' : '#64748B' }}
             transition={quick || { duration: 0.4 }}
           />
           <span

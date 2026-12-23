@@ -56,7 +56,7 @@ export default function BlueprintBuilder() {
   const message = `Hello M2P Nexus, I built this on your website and would like to talk about it: ${names.join(', ')}.`;
 
   return (
-    <section id="build" aria-labelledby="build-title" className="relative scroll-mt-24 overflow-hidden border-b border-rule bg-ink text-white grain">
+    <section id="build" data-track="blueprint" aria-labelledby="build-title" className="relative scroll-mt-24 overflow-hidden border-b border-rule bg-ink text-white">
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Intro + parts */}
         <div className="space-y-8 lg:col-span-6">

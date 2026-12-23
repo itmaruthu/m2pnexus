@@ -2,7 +2,7 @@ import { createContext } from 'react';
 
 const SITE_NAME = 'M2P Nexus';
 const DEFAULT_DESCRIPTION =
-  'Bridging the gap between traditional businesses and modern technology through AI-powered solutions, workforce excellence, and digital transformation.';
+  'Software, websites, AI, hiring and digital marketing for growing businesses, from one team in Madurai. Talk to us in Tamil or English.';
 
 /**
  * During pre-rendering (src/entry-server.jsx) this context holds a collector, so each page's
@@ -16,7 +16,7 @@ export const SeoContext = createContext(null);
  */
 export function seoTags({ title, description, noindex, lang = 'en', alternates = [] }) {
   return {
-    title: `${title} | ${SITE_NAME} - From Root to Success`,
+    title: `${title} | ${SITE_NAME}`,
     ogTitle: `${title} | ${SITE_NAME}`,
     description: description || DEFAULT_DESCRIPTION,
     noindex: Boolean(noindex),

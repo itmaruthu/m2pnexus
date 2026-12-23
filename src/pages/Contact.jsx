@@ -27,7 +27,6 @@ export default function Contact() {
       />
 
       <section className="relative overflow-hidden border-b border-rule bg-white">
-        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 md:pt-10 md:pb-20 space-y-8">
           <Breadcrumb page="Contact" />
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
@@ -58,7 +57,7 @@ export default function Contact() {
       </section>
 
       {/* We write the first message */}
-      <section id="start" aria-labelledby="start-title" className="scroll-mt-24 border-b border-rule bg-[#F4F6FA]">
+      <section id="start" data-track="composer" aria-labelledby="start-title" className="scroll-mt-24 border-b border-rule bg-[#F4F6FA]">
         <div className={`${sectionPad} space-y-10`}>
           <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
             <div className="space-y-3 lg:col-span-7">
@@ -76,7 +75,7 @@ export default function Contact() {
       </section>
 
       {/* Every way to reach us */}
-      <section aria-labelledby="reach-title" className="border-b border-rule bg-white">
+      <section data-track="contact-cards" aria-labelledby="reach-title" className="border-b border-rule bg-white">
         <div className={`${sectionPad} space-y-10`}>
           <h2 id="reach-title" className={h2Class}>
             Every way to reach us

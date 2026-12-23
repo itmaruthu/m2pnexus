@@ -16,7 +16,6 @@ export default function Founder() {
       />
 
       <section className="relative overflow-hidden border-b border-rule bg-white">
-        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 md:pt-10 md:pb-24 space-y-14">
           <Breadcrumb page="Founders" />
           <div className="mx-auto max-w-3xl text-center space-y-5">

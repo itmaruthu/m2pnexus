@@ -11,7 +11,7 @@ export default function StarterOffers({ lang = 'en', title, intro, headingId = '
   const ta = lang === 'ta';
 
   return (
-    <section id="start-small" aria-labelledby={headingId} className="scroll-mt-24 border-b border-rule bg-[#F4F6FA]">
+    <section id="start-small" data-track="starters" aria-labelledby={headingId} className="scroll-mt-24 border-b border-rule bg-[#F4F6FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-12">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
           <h2
@@ -82,7 +82,7 @@ export default function StarterOffers({ lang = 'en', title, intro, headingId = '
           })}
           {/* Sixth tile: a custom request, which also completes the 3-column grid */}
           <li className="flex w-[85%] shrink-0 snap-start sm:w-auto">
-            <div className="relative flex w-full flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink p-6 text-white grain">
+            <div className="relative flex w-full flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-ink p-6 text-white">
               <div className="relative z-10 space-y-3">
                 <span aria-hidden="true" className="ask-orb block h-10 w-10 rounded-full" />
                 <h3 className={`text-xl leading-snug ${ta ? 'font-sans font-bold' : 'font-display font-bold'}`}>{t.mixTitle}</h3>

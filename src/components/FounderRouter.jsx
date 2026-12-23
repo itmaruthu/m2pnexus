@@ -25,7 +25,7 @@ export default function FounderRouter() {
   const ordered = lead ? [lead, ...founderLeads.filter((f) => f !== lead)] : founderLeads;
 
   return (
-    <section aria-labelledby="talk-title" className="border-b border-rule bg-[#F4F6FA]">
+    <section data-track="founder-router" aria-labelledby="talk-title" className="border-b border-rule bg-[#F4F6FA]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-10">
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end">
           <div className="space-y-3 lg:col-span-7">

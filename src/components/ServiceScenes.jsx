@@ -106,7 +106,7 @@ const MESSAGES = [
   { text: 'Oil 5L × 10 by Friday', row: ['Groundnut oil 5 L', '10', 'Friday'] },
 ];
 
-/** Work smarter: orders arriving on WhatsApp are read and sorted into the order book automatically. */
+/** Save time with AI: orders arriving on WhatsApp are read and sorted into the order book automatically. */
 export function SmarterScene() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 w-full">

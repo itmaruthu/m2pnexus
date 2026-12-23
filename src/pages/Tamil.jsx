@@ -6,6 +6,7 @@ import Promises from '../components/Promises';
 import Faq from '../components/Faq';
 import BookButton from '../components/consultation/BookButton';
 import { CallIcon } from '../components/CallIcon';
+import TrustLine from '../components/TrustLine';
 import { WhatsAppIcon } from '../components/icons';
 import { waLink } from '../config/site';
 import { sectionPad, whatsappButton } from '../components/styles';
@@ -73,8 +74,7 @@ export default function Tamil() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-rule bg-white">
-        <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
+      <section data-track="hero" className="relative overflow-hidden border-b border-rule bg-white">
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 md:pt-10 md:pb-24">
           <p className="text-sm text-body">
             <Link to="/" lang="en" hrefLang="en" className="underline decoration-rule underline-offset-4 hover:decoration-ink">
@@ -100,6 +100,7 @@ export default function Tamil() {
                 </a>
                 <CallIcon />
               </div>
+              <TrustLine lang="ta" />
             </div>
 
             {/* A handwritten note of the owner's day: the problems, in their words */}
